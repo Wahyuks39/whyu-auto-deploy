@@ -8,56 +8,47 @@
 <body>
   <div class="shell">
     <header class="topbar">
-      <a class="brand" href="#"><span class="brand-mark">W</span><span>WHYU <b>AUTO DEPLOY</b><small>PUSAT DEPLOY WEBSITE</small></span></a>
-      <span class="online"><i></i> SIAP DIGUNAKAN</span>
+      <a class="brand" href="#"><span class="brand-mark">W</span><span>WHYU <b>AUTO DEPLOY</b><small>DEPLOY WEBSITE</small></span></a>
+      <span class="online"><i></i> ONLINE</span>
     </header>
     <main>
       <section class="hero">
-        <div><p class="eyebrow">DEPLOY WEBSITE DENGAN MUDAH</p><h1>Publikasikan websitemu<span>.</span></h1><p class="sub">Unggah file website dalam bentuk ZIP, lalu kirim ke Vercel dari satu halaman ini.</p></div>
+        <div><p class="eyebrow">WHYU AUTO DEPLOY</p><h1>Deploy websitemu<span>.</span></h1><p class="sub">Upload file ZIP, isi token Vercel, lalu deploy.</p></div>
         <div class="hero-icon">↗</div>
       </section>
       <section class="grid">
         <article class="panel deploy-panel">
-          <div class="panel-head"><div><p class="eyebrow">DEPLOYMENT BARU</p><h2>Siapkan project</h2></div><span class="step">LANGKAH 1–4</span></div>
-          <div class="howto">
-            <strong>Sebelum mulai, siapkan 3 hal ini:</strong>
-            <ol>
-              <li><b>File website:</b> kumpulkan file website, lalu jadikan satu file ZIP.</li>
-              <li><b>Nama project:</b> tentukan nama untuk alamat website kamu.</li>
-              <li><b>Vercel API Token:</b> token diperlukan agar halaman ini bisa mengirim project ke akun Vercel kamu.</li>
-            </ol>
-          </div>
+          <div class="panel-head"><div><p class="eyebrow">DEPLOY BARU</p><h2>Detail project</h2></div><span class="step">3 LANGKAH</span></div>
           <label class="field-label" for="projectName">1. NAMA PROJECT</label>
-          <input id="projectName" placeholder="contoh: website-portofolio" maxlength="100" autocomplete="off">
-          <p class="hint">Gunakan huruf kecil, angka, atau tanda hubung (-). Jangan gunakan spasi. Nama ini akan dipakai sebagai nama project di Vercel.</p>
-          <label class="field-label">2. FILE WEBSITE (ZIP)</label>
-          <p class="field-help">Pilih file ZIP yang berisi semua file website kamu. Untuk website HTML biasa, pastikan <b>index.html</b> berada langsung di dalam ZIP, bukan di dalam folder tambahan.</p>
+          <input id="projectName" placeholder="contoh: website-ku" maxlength="100" autocomplete="off">
+          <p class="hint">Pakai huruf kecil, angka, atau tanda hubung. Tanpa spasi.</p>
+          <label class="field-label">2. FILE WEBSITE</label>
+          <p class="field-help">Pilih file ZIP website. Pastikan file <b>index.html</b> ada di bagian paling luar ZIP.</p>
           <label class="drop" for="zipFile" id="drop">
-            <span class="upload-icon">↑</span><strong>Pilih file ZIP website</strong><span id="fileMeta">Ketuk di sini untuk memilih file dari HP</span>
+            <span class="upload-icon">↑</span><strong>Pilih file ZIP</strong><span id="fileMeta">Ketuk untuk memilih file</span>
             <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
           </label>
-          <p class="hint">Ukuran ZIP maksimal 4 MB untuk versi saat ini.</p>
-          <div class="token-head"><label class="field-label" for="token">3. VERCEL API TOKEN</label><a href="https://vercel.com/account/tokens" target="_blank" rel="noopener">Buka halaman token ↗</a></div>
-          <p class="field-help">Token adalah kunci akses untuk mengirim project ke akun Vercel. Buat token di Vercel, salin, lalu tempelkan ke kolom di bawah.</p>
-          <div class="token-wrap"><input id="token" type="password" placeholder="Tempel Vercel API Token di sini" autocomplete="off"><button id="toggleToken" class="eye" type="button" aria-label="Tampilkan token">◉</button></div>
-          <label class="check"><input id="remember" type="checkbox"><span>Simpan token di browser ini (jangan aktifkan di perangkat bersama)</span></label>
-          <div class="deploy-guide"><b>4. Periksa sebelum mengirim</b><span>Pastikan nama project benar, file ZIP sudah dipilih, dan token sudah terisi. Setelah itu tekan tombol di bawah.</span></div>
-          <button class="deploy-btn" id="deployBtn"><span>↗</span> MULAI DEPLOY WEBSITE</button>
-          <p class="security">Keamanan: token digunakan oleh halaman ini untuk mengirim project dan memeriksa status deployment. Jangan bagikan token kepada siapa pun. Jika memakai perangkat bersama, jangan simpan token di browser.</p>
+          <p class="hint">Maksimal 4 MB.</p>
+          <div class="token-head"><label class="field-label" for="token">3. VERCEL API TOKEN</label><a href="https://vercel.com/account/tokens" target="_blank" rel="noopener">Buat token ↗</a></div>
+          <p class="field-help">Buat token di Vercel, lalu tempelkan di sini.</p>
+          <div class="token-wrap"><input id="token" type="password" placeholder="Tempel token di sini" autocomplete="off"><button id="toggleToken" class="eye" type="button" aria-label="Tampilkan token">◉</button></div>
+          <label class="check"><input id="remember" type="checkbox"><span>Simpan token di browser ini</span></label>
+          <button class="deploy-btn" id="deployBtn"><span>↗</span> DEPLOY SEKARANG</button>
+          <p class="security">Jangan bagikan token kepada orang lain. Hindari menyimpan token di perangkat bersama.</p>
         </article>
         <aside class="side">
           <article class="panel status-panel">
-            <p class="eyebrow">STATUS PENGIRIMAN</p><div class="status-row"><span class="pulse" id="pulse"></span><strong id="state">Belum dimulai</strong></div>
-            <p class="status-copy" id="statusCopy">Isi formulir di sebelah kiri, lalu tekan “Mulai Deploy Website”. Status proses akan muncul di sini.</p>
+            <p class="eyebrow">STATUS</p><div class="status-row"><span class="pulse" id="pulse"></span><strong id="state">Belum dimulai</strong></div>
+            <p class="status-copy" id="statusCopy">Status deploy akan muncul di sini.</p>
             <div class="progress"><span id="progress"></span></div>
-            <a id="siteLink" class="site-link" href="#" target="_blank" rel="noopener" hidden>Buka website yang sudah online ↗</a>
+            <a id="siteLink" class="site-link" href="#" target="_blank" rel="noopener" hidden>Buka website ↗</a>
           </article>
-          <article class="panel info-panel"><div class="info-symbol">✦</div><h3>Setelah menekan tombol</h3><p>Project akan dikirim ke Vercel dan diproses. Tunggu sampai status berubah menjadi <b>READY</b>. Jika berhasil, tautan website akan muncul di kotak status ini.</p></article>
+          <article class="panel info-panel"><div class="info-symbol">✦</div><h3>Info</h3><p>Tunggu sampai status menjadi <b>READY</b>. Link website akan muncul jika deploy berhasil.</p></article>
         </aside>
       </section>
-      <section class="history"><div class="history-head"><div><p class="eyebrow">RIWAYAT</p><h2>Deployment terakhir</h2></div><button id="clearHistory" class="clear-btn">Hapus riwayat</button></div><div id="historyList" class="history-list"><div class="empty">Belum ada riwayat deployment.</div></div></section>
+      <section class="history"><div class="history-head"><div><p class="eyebrow">RIWAYAT</p><h2>Deploy terakhir</h2></div><button id="clearHistory" class="clear-btn">Hapus riwayat</button></div><div id="historyList" class="history-list"><div class="empty">Belum ada riwayat.</div></div></section>
     </main>
-    <footer>WHYU AUTO DEPLOY <span>Publikasikan website dengan lebih mudah.</span></footer>
+    <footer>WHYU AUTO DEPLOY <span>Simple website deployment.</span></footer>
   </div>
   <div id="toast" class="toast" role="status"></div>
   <script src="/app.js"></script>

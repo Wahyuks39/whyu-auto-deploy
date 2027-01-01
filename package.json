@@ -1,0 +1,13 @@
+{
+  "name": "whyu-auto-deploy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claymorphism dashboard for deploying static websites to Vercel",
+  "dependencies": {
+    "@vercel/blob": "^1.1.1",
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "vercel": "^39.2.2"
+  }
+}

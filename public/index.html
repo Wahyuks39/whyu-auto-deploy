@@ -1,1 +1,52 @@
-
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17243a"><title>WHYU AUTO DEPLOY</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">W</span><span>WHYU <b>AUTO DEPLOY</b><small>DEPLOYMENT STUDIO</small></span></a>
+      <span class="online"><i></i> READY</span>
+    </header>
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">YOUR DEPLOYMENT WORKSPACE</p><h1>Ship your website<span>.</span></h1><p class="sub">Upload project kamu. Kami bantu kirim langsung ke Vercel.</p></div>
+        <div class="hero-icon">↗</div>
+      </section>
+      <section class="grid">
+        <article class="panel deploy-panel">
+          <div class="panel-head"><div><p class="eyebrow">NEW DEPLOYMENT</p><h2>Project setup</h2></div><span class="step">01 / 03</span></div>
+          <label class="field-label" for="projectName">PROJECT NAME</label>
+          <input id="projectName" placeholder="my-awesome-website" maxlength="100" autocomplete="off">
+          <p class="hint">Huruf kecil, angka, dan tanda hubung.</p>
+          <label class="field-label">WEBSITE FILES</label>
+          <label class="drop" for="zipFile" id="drop">
+            <span class="upload-icon">↑</span><strong>Choose ZIP file</strong><span id="fileMeta">atau tarik file ZIP ke area ini</span>
+            <input id="zipFile" type="file" accept=".zip,application/zip" hidden>
+          </label>
+          <div class="token-head"><label class="field-label" for="token">VERCEL API TOKEN</label><a href="https://vercel.com/account/tokens" target="_blank" rel="noopener">Get token ↗</a></div>
+          <div class="token-wrap"><input id="token" type="password" placeholder="Paste token kamu di sini" autocomplete="off"><button id="toggleToken" class="eye" type="button" aria-label="Tampilkan token">◉</button></div>
+          <label class="check"><input id="remember" type="checkbox"><span>Simpan token di browser ini</span></label>
+          <button class="deploy-btn" id="deployBtn"><span>↗</span> DEPLOY NOW</button>
+          <p class="security">♢ Token hanya digunakan untuk request deploy dan status. Jangan gunakan perangkat bersama.</p>
+        </article>
+        <aside class="side">
+          <article class="panel status-panel">
+            <p class="eyebrow">DEPLOYMENT STATUS</p><div class="status-row"><span class="pulse" id="pulse"></span><strong id="state">Waiting</strong></div>
+            <p class="status-copy" id="statusCopy">Project kamu belum dikirim ke Vercel.</p>
+            <div class="progress"><span id="progress"></span></div>
+            <a id="siteLink" class="site-link" href="#" target="_blank" rel="noopener" hidden>Open deployed website ↗</a>
+          </article>
+          <article class="panel info-panel"><div class="info-symbol">✦</div><h3>Ready when you are.</h3><p>Pastikan file <b>index.html</b> berada di root ZIP agar website statis terbaca dengan benar.</p></article>
+        </aside>
+      </section>
+      <section class="history"><div class="history-head"><div><p class="eyebrow">ACTIVITY</p><h2>Recent deployment</h2></div><button id="clearHistory" class="clear-btn">Clear history</button></div><div id="historyList" class="history-list"><div class="empty">Belum ada aktivitas deployment.</div></div></section>
+    </main>
+    <footer>WHYU AUTO DEPLOY <span>Made for simpler launches.</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body></html>
